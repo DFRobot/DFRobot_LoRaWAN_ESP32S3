@@ -49,6 +49,10 @@ LoRaMacRegion_t loraWanRegion = LORAMAC_REGION_CN470;
 #include "mac/region/RegionUS915.h"
 LoRaMacRegion_t loraWanRegion = LORAMAC_REGION_US915;
 #endif
+#ifdef REGION_AU915
+#include "mac/region/RegionAU915.h"
+LoRaMacRegion_t loraWanRegion = LORAMAC_REGION_AU915;
+#endif
 
 static void OnMacProcessNotify( void );
 static void OnNetworkParametersChange( CommissioningParams_t* params );
@@ -204,7 +208,7 @@ static void OnTxData( LmHandlerTxParams_t* params )
 #ifdef REGION_EU868
         txeirp = txpowerEirpEU868[params->TxPower][1];
 #endif
-#ifdef REGION_US915
+#if defined(REGION_US915) || defined(REGION_AU915)
         txeirp = txpowerEirpUS915[((params->TxPower < 4)?4:params->TxPower) - 4][1];
 #endif
         txCb(params->AckReceived, params->Datarate, txeirp, params->Channel);
@@ -316,6 +320,13 @@ bool LoRaWAN_Node::init(int8_t dataRate, int8_t txEirp, bool adr, bool dutyCycle
         return false;
     }
 #endif
+#ifdef REGION_AU915
+    if (dataRate < DR_2 || dataRate > DR_6)
+    {
+        printf("AU915 data rate must be DR2 ~ DR6\n");
+        return false;
+    }
+#endif
 
     // lora任务创建
     taskLoad();
@@ -335,7 +346,7 @@ bool LoRaWAN_Node::init(int8_t dataRate, int8_t txEirp, bool adr, bool dutyCycle
     }
     else
     {
-#ifdef REGION_US915
+#if defined(REGION_US915) || defined(REGION_AU915)
     setSubBand(2);
 #endif
         if(LmHandlerParams.joinType == ACTIVATION_TYPE_ABP)         // ABP模式相关参数在这里配置，用户无需在ABP模式调用join
@@ -569,7 +580,7 @@ uint8_t LoRaWAN_Node::getEIRP()
     txeirp = txpowerEirpEU868[mibReq.Param.ChannelsTxPower][1];
 #endif
 
-#ifdef REGION_US915
+#if defined(REGION_US915) || defined(REGION_AU915)
     txeirp = txpowerEirpUS915[((mibReq.Param.ChannelsTxPower < 4)?4:mibReq.Param.ChannelsTxPower) - 4][1];
 #endif
 

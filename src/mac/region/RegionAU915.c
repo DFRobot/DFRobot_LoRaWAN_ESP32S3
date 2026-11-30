@@ -32,6 +32,7 @@
 #include "RegionCommon.h"
 #include "RegionAU915.h"
 #include "RegionBaseUS.h"
+#include <Arduino.h>
 
 // Definitions
 #define CHANNELS_MASK_SIZE              6
@@ -42,8 +43,8 @@
 /*
  * Non-volatile module context.
  */
-static RegionNvmDataGroup1_t* RegionNvmGroup1;
-static RegionNvmDataGroup2_t* RegionNvmGroup2;
+RTC_DATA_ATTR static RegionNvmDataGroup1_t* RegionNvmGroup1;
+RTC_DATA_ATTR static RegionNvmDataGroup2_t* RegionNvmGroup2;
 
 static bool VerifyRfFreq( uint32_t freq )
 {

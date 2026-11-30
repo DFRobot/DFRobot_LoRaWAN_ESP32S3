@@ -207,8 +207,8 @@ To use this library, first download the library file, paste it into the \Arduino
 
     /**
      * @fn setSubBand
-     * @brief Set the frequency band for the US915 regional node.
-     * @param subBand US915 region sub-band number (1–8, Default: 2).
+     * @brief Set the frequency sub-band for a US915 or AU915 node.
+     * @param subBand Sub-band number (1–8, Default: 2). US915 and AU915 use the same channel groups; frequencies differ by region.
      * @n The sub-band numbers correspond to channels. For specific frequency details of each channel, refer to: DFRobot_LoRaWAN\CHANNELS.MD
      * @n SubBand 1: channel 0-7, 64
      * @n SubBand 2: channel 8-15, 65

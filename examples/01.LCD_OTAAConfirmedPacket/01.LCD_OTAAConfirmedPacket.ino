@@ -189,6 +189,7 @@ void setup()
     * ------------------------------------------------
     *  EU868 | DR0 ~ DR5 | 2, 4, 6 ~ 16 dBm
     *  US915 | DR0 ~ DR4 | 2, 4, 6 ~ 22 dBm
+    *  AU915 | DR2 ~ DR6 | 2, 4, 6 ~ 22 dBm
     */    
     if(!(node.init(/*dataRate=*/DR_4, /*txEirp=*/16))){     // Initialize the LoRaWAN node, set the data rate and Tx Eirp
         screen.fillScreen(BG_COLOR);        
@@ -206,7 +207,7 @@ void setup()
         while(1);
     }
     //node.init(DR_5, 16, /*adr = */false, /*dutyCycle =*/LORAWAN_DUTYCYCLE_OFF);
-#ifdef REGION_US915
+#if defined(REGION_US915) || defined(REGION_AU915)
     node.setSubBand(2);
 #endif
     TimerInit(&appTimer, userSendConfirmedPacket);  // Initialize timer event

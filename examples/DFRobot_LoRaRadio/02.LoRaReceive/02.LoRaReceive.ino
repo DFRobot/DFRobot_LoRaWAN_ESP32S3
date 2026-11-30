@@ -37,6 +37,7 @@ LCD_OnBoard screen;
 * -------------------------------------------------------
 *  EU868 |    SF7 ~ SF12    | 2, 4, 6 ~ 16 dBm
 *  US915 |    SF8 ~ SF12    | 2, 4, 6 ~ 22 dBm
+*  AU915 |    SF7 ~ SF12    | 2, 4, 6 ~ 22 dBm
 */  
 #ifdef REGION_EU868
 #define RF_FREQUENCY 868000000  // Hz
@@ -44,6 +45,10 @@ LCD_OnBoard screen;
 #endif
 #ifdef REGION_US915
 #define RF_FREQUENCY 915000000  // Hz
+#define TX_EIRP 22    // dBm 
+#endif
+#ifdef REGION_AU915
+#define RF_FREQUENCY 916800000  // Hz
 #define TX_EIRP 22    // dBm 
 #endif
 #define LORA_SPREADING_FACTOR 7

@@ -118,6 +118,7 @@ void setup()
     * ------------------------------------------------
     *  EU868 | DR0 ~ DR5 | 2, 4, 6 ~ 16 dBm
     *  US915 | DR0 ~ DR4 | 2, 4, 6 ~ 22 dBm
+    *  AU915 | DR2 ~ DR6 | 2, 4, 6 ~ 22 dBm
     */     
     if(!(node.init(/*dataRate=*/DR_4, /*txEirp=*/16))){     // Initialize the LoRaWAN node, set the data rate and Tx Eirp
         printf("LoRaWAN Init Failed!\nPlease Check: DR or Region\n");

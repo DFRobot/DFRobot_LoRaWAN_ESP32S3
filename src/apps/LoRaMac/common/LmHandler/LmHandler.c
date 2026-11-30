@@ -170,6 +170,7 @@ static uint8_t getTxpowerEirpRowNum(LoRaMacRegion_t region)
         break;
 
     case LORAMAC_REGION_US915:
+    case LORAMAC_REGION_AU915:
         return (sizeof(txpowerEirpUS915) / sizeof(txpowerEirpUS915[0]));
         break;
     default:
@@ -380,7 +381,8 @@ LmHandlerErrorStatus_t LmHandlerInit(LmHandlerCallbacks_t *handlerCallbacks, LmH
     switch(LmHandlerParams->Region)
     {
     case LORAMAC_REGION_US915:
-        if(isEirpValid(txpowerEirpUS915, getTxpowerEirpRowNum(LORAMAC_REGION_US915), LmHandlerParams->TxEirp, &index))
+    case LORAMAC_REGION_AU915:
+        if(isEirpValid(txpowerEirpUS915, getTxpowerEirpRowNum(LmHandlerParams->Region), LmHandlerParams->TxEirp, &index))
         {
             mibReq.Param.ChannelsTxPower = index;   //(maxEirp - dtuConfig.loraWanPara.eirp - antennaGain)/2;
         } 
